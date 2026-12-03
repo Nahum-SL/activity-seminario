@@ -28,6 +28,9 @@ import { NotFoundError } from "./shared/errors/AppError.js";
 // ===========
 import { errorHandler } from "./shared/middlewares/error.middleware.js";
 import { electionsRouter } from "./modules/elections/elections.routes.js";
+import { candidatesRouter } from "./modules/candidates/candidates.routes.js";
+import { votingRouter } from "./modules/voting/voting.routes.js";
+import { resultsRouter } from "./modules/results/results.routes.js";
 
 // APLICATION
 const app = express();
@@ -72,9 +75,11 @@ app.get("/api/v1/health", (_req, res) => {
 // Módulos con prefijo propio
 app.use("/api/v1/employees", employeesRouter);
 app.use("/api/v1/elections", electionsRouter);
+app.use("/api/v1/voting", votingRouter);
 
 // Módulos con rutas completas (/assets/:id/..., /maintenance/:id/close, etc.)
-// app.use("/api", movementsRoutes);
+app.use('/api/v1/elections/:electionId/candidates', candidatesRouter);
+app.use('/api/v1/elections/:electionId/results', resultsRouter);
 
 // Una ruta /api inexistente debe seguir respondiendo JSON, no el index.html.
 app.use("/api", (_req, _res, next) => {

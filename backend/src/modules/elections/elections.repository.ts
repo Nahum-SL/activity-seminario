@@ -75,7 +75,12 @@ export async function update(
 ) {
   await trx(TABLE).where({ id }).update(toRow(input));
 }
-
+/**
+ * Sets the status of an election.
+ * @param id 
+ * @param status 
+ * @param trx 
+ */
 export async function setStatus(
   id: number,
   status: ElectionStatus,
@@ -84,6 +89,12 @@ export async function setStatus(
   await trx(TABLE).where({ id }).update({ status });
 }
 
+/**
+ * Counts the number of proposals for each candidate in the election.
+ * @param electionId 
+ * @param trx 
+ * @returns 
+ */
 export async function countProposalsByCandidate(
   electionId: number,
   trx: Knex.Transaction,
@@ -96,4 +107,17 @@ export async function countProposalsByCandidate(
     .count({ total: "p.id" })) as unknown as { total: number | string }[];
 
   return rows.map((row) => Number(row.total));
+}
+
+/**
+ * Shared lock: voters proceed in parallel, while publish/cancel must wait.
+ * @param id 
+ * @param trx 
+ * @returns 
+ */
+export async function findByIdForShare(
+  id: number,
+  trx: Knex.Transaction,
+): Promise<Election | undefined> {
+  return trx(TABLE).select(COLUMNS).where({ id }).forShare().first();
 }
