@@ -5,6 +5,7 @@ const LINKS = [
   { to: "/", label: "Inicio" },
   { to: "/employees", label: "Empleados" },
   { to: "/elections", label: "Elecciones" },
+  { to: "/vote", label: "Votar" },
 ];
 
 export function AppLayout() {
@@ -17,7 +18,7 @@ export function AppLayout() {
             <NavLink
               key={to}
               to={to}
-              end
+              end={to === "/"}
               className={({ isActive }) =>
                 cn(
                   "text-sm",
