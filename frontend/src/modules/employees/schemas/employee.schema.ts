@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Common validation rules
 const requiredName = z
   .string()
   .trim()
@@ -25,5 +26,8 @@ export const employeeSchema = z.object({
   ),
 });
 
+// Types needed for the form and API. 
+// The API schema is stricter than the form schema, 
+// so we use `z.input` and `z.output` to get the correct types.
 export type EmployeeInput = z.input<typeof employeeSchema>;
 export type EmployeeValues = z.output<typeof employeeSchema>;

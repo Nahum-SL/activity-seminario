@@ -26,7 +26,10 @@ export function EmployeeModal({
   employee?: Employee;
   onClose: () => void;
 }) {
+  // Instance the save employee mutation hook
   const save = useSaveEmployee();
+
+  // Initialize the form with react-hook-form and zod validation
   const {
     register,
     handleSubmit,
@@ -42,6 +45,7 @@ export function EmployeeModal({
     },
   });
 
+  // Handle form submission
   const onSubmit = handleSubmit((input) =>
     save.mutate(
       { id: employee?.id, input },

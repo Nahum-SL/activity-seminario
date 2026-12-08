@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteEmployee, saveEmployee } from "../api/employees.api";
 import { employeeKeys } from "./use-employee-queries";
 
+// Custom hook to save an employee and invalidate the employee list query on success
 export function useSaveEmployee() {
   const queryClient = useQueryClient();
   return useMutation({
