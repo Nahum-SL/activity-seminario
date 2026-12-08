@@ -1,3 +1,7 @@
+/**
+ * Represents an error that occurs during an API request.
+ * Contains the HTTP status code, an error message, and optional details.
+ */
 export class ApiError extends Error {
   readonly status: number;
   readonly details?: unknown;
@@ -10,6 +14,10 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Maps HTTP status codes to user-friendly error messages.
+ * If the status code is not recognized, a generic error message is returned.
+ */
 const MESSAGES: Record<number, string> = {
   400: 'Revisa los datos ingresados.',
   404: 'No se encontró el recurso.',

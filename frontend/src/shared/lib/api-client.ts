@@ -1,5 +1,7 @@
+// HANDLE API ERRORS
 import { ApiError } from "./api-error";
 
+// CONFIG: BASE AND TIMEOUT
 const BASE_URL = "/api/v1";
 const TIMEOUT_MS = 10_000;
 
@@ -9,6 +11,12 @@ interface RequestOptions {
   signal?: AbortSignal;
 }
 
+/**
+ * Makes an API request to the specified path with the given options.
+ * @param path
+ * @param param1 
+ * @returns 
+ */
 export async function apiClient<T>(
   path: string,
   { method = "GET", body, signal }: RequestOptions = {},
