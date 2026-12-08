@@ -1,7 +1,13 @@
+// REACT
+import { Link } from "react-router";
+// ATOMIC COMPONENTS
 import { Button } from "@/shared/components/ui/Button";
+// LIB
 import { formatDate } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
+// CONSTANTS
 import { PHASES } from "../constants/phase";
+// TYPES
 import type { Election, ElectionAction } from "../types";
 
 interface ElectionCardProps {
@@ -46,11 +52,18 @@ export function ElectionCard({
       </p>
 
       <div className="flex gap-2 pt-2">
+        <Link
+          to={`/elections/${election.id}/candidates`}
+          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+        >
+          Candidatos
+        </Link>
         {isDraft && (
           <>
             <Button variant="secondary" onClick={onEdit}>
               Editar
             </Button>
+
             <Button onClick={() => onAction("publish")}>Publicar</Button>
           </>
         )}

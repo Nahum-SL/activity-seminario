@@ -14,5 +14,14 @@ function useElectionMutation<TInput, TResult>(
   });
 }
 
+/**
+ * Hook to save an election (create or update). 
+ * @returns 
+ */
 export const useSaveElection = () => useElectionMutation(saveElection);
+
+/**
+ * Hook to run an election action (publish or cancel).
+ * @returns 
+ */
 export const useElectionAction = () => useElectionMutation(runElectionAction);

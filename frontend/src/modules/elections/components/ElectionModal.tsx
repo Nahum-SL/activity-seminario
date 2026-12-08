@@ -19,6 +19,9 @@ import {
 // TYPES
 import type { Election } from "../types";
 
+// The EMPTY constant defines the default values for a new election form. 
+// It is used to initialize the form when creating a new election, 
+// ensuring that all required fields are present and have default values.
 const EMPTY: ElectionInput = {
   title: "",
   objective: "",
@@ -29,6 +32,7 @@ const EMPTY: ElectionInput = {
   periodEnd: "",
 };
 
+// The FIELDS constant defines the input fields for the election form, including their names, labels, and types. This array is used to dynamically render the form fields in the ElectionModal component.
 const FIELDS = [
   { name: "votingDate", label: "Fecha de votación", type: "date" },
   { name: "startTime", label: "Hora de inicio", type: "time" },

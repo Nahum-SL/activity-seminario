@@ -1,5 +1,7 @@
+// TYPES
 import type { ElectionPhase } from '../types';
 
+// Mapping of election phases to their corresponding labels and CSS classes for styling
 export const PHASES: Record<ElectionPhase, { label: string; className: string }> = {
   DRAFT: { label: 'Borrador', className: 'bg-slate-200 text-slate-700' },
   SCHEDULED: { label: 'Programada', className: 'bg-blue-100 text-blue-800' },
