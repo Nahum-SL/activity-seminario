@@ -5,7 +5,8 @@ const LINKS = [
   { to: "/", label: "Inicio" },
   { to: "/employees", label: "Empleados" },
   { to: "/elections", label: "Elecciones" },
-  { to: "/vote", label: "Votar" },
+  { to: "/vote", label: "Sufragio" },
+  { to: '/participation', label: 'Consulta' },
 ];
 
 export function AppLayout() {

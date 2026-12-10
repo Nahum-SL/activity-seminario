@@ -1,5 +1,6 @@
-API=http://localhost:3000/api/v1/elections
+LOOKUP=http://localhost:3000/api/v1/participation/lookup
+post() { curl -s -w "\n%{http_code}\n" -X POST "$LOOKUP" -H "Content-Type: application/json" -d "$1"; }
 
-curl "$API/1/results"        # 200: votes 3, 2, 0 and winnerIds [1]
-curl -i "$API/2/results"     # 409 while it is open (until 23:59:59 today)
-curl -i "$API/999/results"   # 404
+post '{"dni":"90000001"}'   # 200 with participations
+post '{"dni":"11111111"}'   # 404
+post '{"dni":"123"}'        # 400

@@ -9,6 +9,7 @@ import { ElectionsPage } from "@/modules/elections";
 import { CandidatesPage } from "@/modules/candidates";
 import { VotingPage } from "@/modules/voting/views/VotingPage";
 import { VoteElectionsPage } from "@/modules/voting/views/VoteElectionsPage";
+import { ParticipationPage } from "@/modules/participation";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "elections/:electionId/candidates", element: <CandidatesPage /> },
       { path: "vote", element: <VoteElectionsPage /> },
       { path: "vote/:electionId", element: <VotingPage /> },
+      { path: 'participation', element: <ParticipationPage /> },
 
       { path: "*", element: <p>Página no encontrada.</p> },
     ],
