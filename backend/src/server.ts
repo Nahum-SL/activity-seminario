@@ -1,19 +1,18 @@
-import { collectRoutes } from "./shared/utils/printRoutes.js";
-
-// ===========
-// MODULOS
-// ===========
-// Auth
-// import authRoutes from "./modules/auth/auth.routes.js";
 
 import app from "./app.js";
 import { env } from "./config/env.js";
 import db from "./database/knex.js";
+// ===========
+// ROUTES - MODULOS
+// ===========
 import { employeesRouter } from "./modules/employees/employees.routes.js";
 import { electionsRouter } from "./modules/elections/elections.routes.js";
 import { candidatesRouter } from "./modules/candidates/candidates.routes.js";
 import { votingRouter } from "./modules/voting/voting.routes.js";
 import { resultsRouter } from "./modules/results/results.routes.js";
+import { participationRouter } from "./modules/participation/participation.routes.js";
+// UTIL - PRINT ROUTES
+import { collectRoutes } from "./shared/utils/printRoutes.js";
 
 // Inicia el servidor en el puerto especificado en las variables de entorno
 const server = app.listen(env.PORT, () => {
@@ -29,6 +28,7 @@ const server = app.listen(env.PORT, () => {
       ...collectRoutes(employeesRouter, "/api/v1/employees"),
       ...collectRoutes(electionsRouter, "/api/v1/elections"),
       ...collectRoutes(votingRouter, "/api/v1/voting"),
+      ...collectRoutes(participationRouter, '/api/v1/participation'),
       
       ...collectRoutes(resultsRouter, "/api/v1/results"),
       ...collectRoutes(candidatesRouter, "/api/v1/candidates"),
