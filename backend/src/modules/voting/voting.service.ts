@@ -19,6 +19,14 @@ import type { Election } from "../elections/elections.types.js";
 
 const ALREADY_VOTED = "Employee has already voted";
 
+/**
+ * Asserts that the election is open for voting.
+ * @param election
+ * @throws NotFoundError if the election does not exist.
+ * @throws ConflictError if the election is not open for voting.
+ * @param electionId
+ * @returns
+ */
 function assertVotingOpen(
   election: Election | undefined,
 ): asserts election is Election {
