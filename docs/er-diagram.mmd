@@ -1,0 +1,55 @@
+---
+title: GRUPOJAVAL Elections - Entity Relationship Diagram
+---
+erDiagram
+    EMPLOYEES ||--o{ VOTES : "casts"
+    ELECTIONS ||--o{ CANDIDATES : "has (max 5, app-enforced)"
+    CANDIDATES ||--o{ PROPOSALS : "has (min 3, app-enforced)"
+    ELECTIONS ||--o{ VOTES : "receives"
+    CANDIDATES ||--o{ VOTES : "receives (same election)"
+
+    EMPLOYEES {
+        BIGINT id PK
+        CHAR(8) dni UK "kept as text to preserve leading zeros"
+        VARCHAR(120) last_name
+        VARCHAR(120) first_name
+        ENUM gender "M, F"
+        DATE birth_date
+        ENUM contract_type "DIRECT, THIRD_PARTY"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ELECTIONS {
+        BIGINT id PK
+        VARCHAR(150) title
+        TEXT objective
+        DATE voting_date "single voting day"
+        TIME start_time "inclusive"
+        TIME end_time "exclusive, CHECK end_time > start_time"
+        DATE period_start
+        DATE period_end "CHECK period_end >= period_start"
+        ENUM status "DRAFT, PUBLISHED, CANCELLED"
+        TIMESTAMP created_at
+    }
+
+    CANDIDATES {
+        BIGINT id PK "UNIQUE with election_id (target of votes FK)"
+        BIGINT election_id FK "UNIQUE with slogan"
+        VARCHAR(120) name
+        VARCHAR(191) slogan
+    }
+
+    PROPOSALS {
+        BIGINT id PK
+        BIGINT candidate_id FK "ON DELETE CASCADE"
+        VARCHAR(500) description
+    }
+
+    VOTES {
+        BIGINT id PK
+        BIGINT election_id FK "composite FK with candidate_id"
+        BIGINT employee_id FK "UNIQUE with election_id"
+        BIGINT candidate_id FK "composite FK with election_id"
+        TIMESTAMP voted_at
+    }
