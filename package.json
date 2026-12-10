@@ -13,18 +13,9 @@
   "scripts": {
     "dev": "pnpm --filter ./backend dev",
     "dev:frontend": "pnpm --filter ./frontend dev",
-    "test": "pnpm --filter ./backend test",
     "typecheck": "pnpm --filter ./backend typecheck",
-    "lint:all": "pnpm --filter ./frontend lint",
-    "build:all": "pnpm --filter ./backend build && pnpm --filter ./frontend build",
-    "start": "pnpm --filter ./backend start",
-    "start:lan": "pnpm --filter ./backend start:lan",
+    "build:all": "pnpm --filter ./frontend build",
     "migrate:latest": "pnpm --filter ./backend migrate:latest",
-    "seed:run": "pnpm --filter ./backend seed:run",
-    "migrate:prod": "pnpm --filter ./backend migrate:prod",
-    "seed:prod": "pnpm --filter ./backend seed:prod",
-    "backup:db": "pnpm --filter ./backend backup:db",
-    "typecheck:test": "tsc -p tsconfig.test.json",
-    "smoke": "pnpm --filter ./backend smoke"
+    "seed:run": "pnpm --filter ./backend seed:run"
   }
 }
