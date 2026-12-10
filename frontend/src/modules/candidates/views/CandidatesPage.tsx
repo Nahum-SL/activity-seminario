@@ -1,25 +1,25 @@
-import { toast } from 'sonner';
+import { toast } from "sonner";
 // REACT
-import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useState } from "react";
+import { Link, useParams } from "react-router";
 // HOOKS
 // --- CANDIDATES
-import { useDeleteCandidate } from '../hooks/use-candidate-mutations';
-import { useCandidates } from '../hooks/use-candidate-queries';
+import { useDeleteCandidate } from "../hooks/use-candidate-mutations";
+import { useCandidates } from "../hooks/use-candidate-queries";
 // --- ELECTIONS
-import { useElection } from '@/modules/elections';
+import { useElection } from "@/modules/elections";
 // ATOMIC COMPONENTS
-import { Button } from '@/shared/components/ui/Button';
-import { ConfirmDialog } from '@/shared/components/ui/dialog/ConfirmDialog';
-import { ErrorState } from '@/shared/components/ui/states/ErrorState';
-import { LoadingState } from '@/shared/components/ui/states/LoadingState';
+import { Button } from "@/shared/components/ui/Button";
+import { ConfirmDialog } from "@/shared/components/ui/dialog/ConfirmDialog";
+import { ErrorState } from "@/shared/components/ui/states/ErrorState";
+import { LoadingState } from "@/shared/components/ui/states/LoadingState";
 // HANDLER ERRORS
-import { getErrorMessage } from '@/shared/lib/api-error';
+import { getErrorMessage } from "@/shared/lib/api-error";
 // COMPONENTS
-import { CandidateCard } from '../components/CandidateCard';
-import { CandidateModal } from '../components/CandidateModal';
+import { CandidateCard } from "../components/CandidateCard";
+import { CandidateModal } from "../components/CandidateModal";
 // TYPES
-import { MAX_CANDIDATES, type Candidate } from '../types';
+import { MAX_CANDIDATES, type Candidate } from "../types";
 
 export function CandidatesPage() {
   const electionId = Number(useParams().electionId);
@@ -29,7 +29,7 @@ export function CandidatesPage() {
   const election = useElection(electionId);
   const candidates = useCandidates(electionId);
   const remove = useDeleteCandidate();
-  const [editing, setEditing] = useState<Candidate | 'new' | null>(null);
+  const [editing, setEditing] = useState<Candidate | "new" | null>(null);
   const [deleting, setDeleting] = useState<Candidate | null>(null);
 
   if (!isValidId) return <p>Elección no válida.</p>;
@@ -47,14 +47,14 @@ export function CandidatesPage() {
   }
 
   // Determine if the election is editable (in DRAFT phase) and if the maximum number of candidates has been reached.
-  const editable = election.data.phase === 'DRAFT';
+  const editable = election.data.phase === "DRAFT";
   const isFull = candidates.data.length >= MAX_CANDIDATES;
 
   const confirmDelete = (candidate: Candidate) =>
     remove.mutate(
       { electionId, candidateId: candidate.id },
       {
-        onSuccess: () => toast.success('Candidato eliminado'),
+        onSuccess: () => toast.success("Candidato eliminado"),
         onError: (error) => toast.error(getErrorMessage(error)),
         onSettled: () => setDeleting(null),
       },
@@ -67,10 +67,15 @@ export function CandidatesPage() {
       </Link>
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold">
-          Candidatos: {election.data.title} ({candidates.data.length}/{MAX_CANDIDATES})
+          Candidatos: {election.data.title} ({candidates.data.length}/
+          {MAX_CANDIDATES})
         </h1>
         {editable && (
-          <Button disabled={isFull} onClick={() => setEditing('new')}>
+          <Button
+            disabled={isFull}
+            tooltip="Se alcanzó el máximo de candidatos permitidos."
+            onClick={() => setEditing("new")}
+          >
             Nuevo candidato
           </Button>
         )}
@@ -78,10 +83,13 @@ export function CandidatesPage() {
 
       {!editable && (
         <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-800">
-          La elección ya no es un borrador: los candidatos no se pueden modificar.
+          La elección ya no es un borrador: los candidatos no se pueden
+          modificar.
         </p>
       )}
-      {candidates.data.length === 0 && <p className="text-slate-500">Aún no hay candidatos.</p>}
+      {candidates.data.length === 0 && (
+        <p className="text-slate-500">Aún no hay candidatos.</p>
+      )}
 
       <div className="grid gap-4 md:grid-cols-2">
         {candidates.data.map((candidate) => (
@@ -98,7 +106,7 @@ export function CandidatesPage() {
       {editing && (
         <CandidateModal
           electionId={electionId}
-          candidate={editing === 'new' ? undefined : editing}
+          candidate={editing === "new" ? undefined : editing}
           onClose={() => setEditing(null)}
         />
       )}

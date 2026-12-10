@@ -72,6 +72,7 @@ export function ElectionsPage() {
         <h1 className="text-xl font-semibold">Elecciones</h1>
         <Button onClick={() => setEditing("new")}>Nueva elección</Button>
       </div>
+      <p>Gestion de los comitees de elecciones, permite <b>Listar, Editar, Publicar y Anular</b> una eleccion para el sufragio</p>
 
       {elections.data.length === 0 && (
         <p className="text-slate-500">Aún no hay elecciones.</p>

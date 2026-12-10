@@ -6,7 +6,7 @@ const LINKS = [
   { to: "/employees", label: "Empleados" },
   { to: "/elections", label: "Elecciones" },
   { to: "/vote", label: "Sufragio" },
-  { to: '/participation', label: 'Consulta' },
+  { to: "/participation", label: "Consulta" },
 ];
 
 export function AppLayout() {
@@ -14,7 +14,10 @@ export function AppLayout() {
     <>
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex max-w-5xl items-center gap-6 p-4">
-          <strong>GRUPOJAVAL</strong>
+          <NavLink key="/" to="/">
+            <strong>GRUPOJAVAL</strong>
+          </NavLink>
+
           {LINKS.map(({ to, label }) => (
             <NavLink
               key={to}

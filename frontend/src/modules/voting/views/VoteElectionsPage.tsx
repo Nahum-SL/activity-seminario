@@ -24,9 +24,16 @@ export function VoteElectionsPage() {
   return (
     <section className="space-y-4">
       <h1 className="text-xl font-semibold">Votación</h1>
+      <p>Pagina donde el empleado puede registrar su <b>voto</b> hacia un candidato, en una eleccion <b>disponible</b></p>
+      
       {open.length === 0 && (
         <p className="text-slate-500">No hay elecciones abiertas ahora.</p>
       )}
+
+      {open.length !== 0 && (
+        <h3 className="font-semibold text-cyan-800">Elecciones disponibles</h3>
+      )}
+
       <ul className="space-y-2">
         {open.map((election) => (
           <li key={election.id}>

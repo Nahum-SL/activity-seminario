@@ -62,6 +62,8 @@ export function EmployeesPage() {
         <h1 className="text-xl font-semibold">Empleados</h1>
         <Button onClick={() => setEditing("new")}>Nuevo empleado</Button>
       </div>
+      <p>CRUD para la gestion de los empleados</p>
+
 
       <input
         type="search"

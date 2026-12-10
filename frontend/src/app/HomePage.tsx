@@ -59,7 +59,7 @@ export function HomePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Votaciones abiertas</h2>
+        <h2 className="text-lg font-semibold text-green-600">Votaciones abiertas</h2>
         {open.length === 0 && (
           <p className="text-slate-500">No hay elecciones abiertas ahora.</p>
         )}
@@ -88,7 +88,7 @@ export function HomePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Últimos resultados</h2>
+        <h2 className="text-lg font-semibold text-orange-500">Últimos resultados</h2>
         {closed.length === 0 && (
           <p className="text-slate-500">Aún no hay elecciones cerradas.</p>
         )}
