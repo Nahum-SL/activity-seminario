@@ -1,9 +1,15 @@
+/**
+ * Formatea la fecha horaria a la fecha de lima
+ */
 const limaFormatter = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "America/Lima",
   dateStyle: "short",
   timeStyle: "medium",
 });
 
+/**
+ * Opciones para votar
+ */
 export interface VotingWindow {
   votingDate: string; // YYYY-MM-DD
   startTime: string; // HH:mm:ss
