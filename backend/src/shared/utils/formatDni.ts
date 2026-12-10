@@ -1,7 +1,7 @@
 import {z} from "zod";
 
 /**
- * Format by DNI
+ * Format by DNI, for the use of the schemes
  */
 export const formatDni = z
   .string()

@@ -4,8 +4,10 @@ import * as controller from "./employees.controller.js";
 // Se exporta por defecto
 export const employeesRouter = Router();
 
+// ENDPOINTS
+// GET
 employeesRouter.route("/").get(controller.list).post(controller.create);
-
+// (GET - PUT - DELETE) /:id
 employeesRouter
   .route("/:id")
   .get(controller.getById)

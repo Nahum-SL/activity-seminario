@@ -61,8 +61,8 @@ The configuration is validated on startup; the process exits if it is invalid.
 ### 4. Migrate, seed, run
 
 ```bash
-pnpm db:migrate
-pnpm db:seed
+pnpm migrate:latest
+pnpm seed:run
 pnpm dev
 curl http://localhost:3000/api/v1/health   # {"status":"ok"}
 ```

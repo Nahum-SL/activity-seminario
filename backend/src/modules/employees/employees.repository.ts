@@ -19,7 +19,7 @@ const COLUMNS = {
   birthDate: "birth_date",
   contractType: "contract_type",
 };
-
+// Funcion de mapeo base para obtener las variables esperadas de la interfaz EmployeeInput
 const toRow = (input: EmployeeInput) => ({
   dni: input.dni,
   first_name: input.firstName,
@@ -29,6 +29,7 @@ const toRow = (input: EmployeeInput) => ({
   contract_type: input.contractType,
 });
 
+// GET
 export async function findAll({ page, pageSize, search }: ListEmployeesQuery) {
   const query = db(TABLE);
 
@@ -55,10 +56,12 @@ export async function findAll({ page, pageSize, search }: ListEmployeesQuery) {
   return { data: data as Employee[], total: Number(countRows[0]?.total ?? 0) };
 }
 
+// GET :/id
 export async function findById(id: number): Promise<Employee | undefined> {
   return db(TABLE).select(COLUMNS).where({ id }).first();
 }
 
+// POST
 export async function insert(input: EmployeeInput): Promise<number> {
   const [id] = await db(TABLE).insert(toRow(input));
 
@@ -69,6 +72,7 @@ export async function insert(input: EmployeeInput): Promise<number> {
   return Number(id);
 }
 
+// PUT
 export async function update(id: number, input: EmployeeInput): Promise<void> {
   // The migration does not auto-update updated_at.
   await db(TABLE)
@@ -76,6 +80,7 @@ export async function update(id: number, input: EmployeeInput): Promise<void> {
     .update({ ...toRow(input), updated_at: db.fn.now() });
 }
 
+// DELETE
 export async function remove(id: number): Promise<number> {
   return db(TABLE).where({ id }).del();
 }
